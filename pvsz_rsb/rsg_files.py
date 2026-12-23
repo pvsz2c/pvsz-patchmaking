@@ -112,11 +112,15 @@ def replace_group_files(data: bytes, group_name: str, replacements: dict[str, by
                     payload = wanted.get(key)
                     if payload is None:
                         payload = bytes(parts[kind][_off : _off + size])
+                    # Sen packs every RSG file on a 4 KB boundary, including trailing pad.
                     pad = align_up(len(rebuilt)) - len(rebuilt)
                     if pad:
                         rebuilt.extend(b"\x00" * pad)
                     new_off = len(rebuilt)
                     rebuilt.extend(payload)
+                    file_pad = align_up(len(payload)) - len(payload)
+                    if file_pad:
+                        rebuilt.extend(b"\x00" * file_pad)
                     put_u32(header, meta + 4, new_off)
                     put_u32(header, meta + 8, len(payload))
                 parts[kind] = rebuilt
