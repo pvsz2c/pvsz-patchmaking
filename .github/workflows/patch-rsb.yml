@@ -2,6 +2,15 @@ name: Patch RSB
 
 on:
   workflow_dispatch:
+    inputs:
+      patch_dynamic:
+        description: Patch dynamic.rsb.smf
+        type: boolean
+        default: true
+      patch_init:
+        description: Patch init.rsb.smf
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -23,14 +32,29 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Patch latest pvz2c-rsb release
+      - name: Check selected targets
+        run: |
+          if [ "${{ inputs.patch_dynamic }}" != "true" ] && [ "${{ inputs.patch_init }}" != "true" ]; then
+            echo "Select at least one file: dynamic.rsb.smf and/or init.rsb.smf"
+            exit 1
+          fi
+
+      - name: Patch selected pvz2c-rsb files
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python patch_release.py --out out --work work
+        run: |
+          args=(--out out --work work)
+          if [ "${{ inputs.patch_dynamic }}" = "true" ]; then
+            args+=(--patch-dynamic)
+          fi
+          if [ "${{ inputs.patch_init }}" = "true" ]; then
+            args+=(--patch-init)
+          fi
+          python patch_release.py "${args[@]}"
 
       - name: Upload dynamic.rsb.smf
-        if: ${{ hashFiles('out/dynamic.rsb.smf') != '' }}
+        if: ${{ inputs.patch_dynamic && hashFiles('out/dynamic.rsb.smf') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: dynamic.rsb.smf
@@ -38,7 +62,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload init.rsb.smf
-        if: ${{ hashFiles('out/init.rsb.smf') != '' }}
+        if: ${{ inputs.patch_init && hashFiles('out/init.rsb.smf') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: init.rsb.smf
