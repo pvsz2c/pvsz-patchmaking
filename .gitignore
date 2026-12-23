@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+out/
+work/
+*.rsb
+*.rsb.smf
+*.apk
+*.TTF
+*.ttf
+.idea

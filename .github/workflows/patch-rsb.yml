@@ -1,0 +1,46 @@
+name: Patch RSB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Patch latest pvz2c-rsb release
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python patch_release.py --out out --work work
+
+      - name: Upload dynamic.rsb.smf
+        if: ${{ hashFiles('out/dynamic.rsb.smf') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynamic.rsb.smf
+          path: out/dynamic.rsb.smf
+          if-no-files-found: ignore
+
+      - name: Upload init.rsb.smf
+        if: ${{ hashFiles('out/init.rsb.smf') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: init.rsb.smf
+          path: out/init.rsb.smf
+          if-no-files-found: ignore
