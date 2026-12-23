@@ -13,7 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from pvsz_rsb.compiled_text import is_plain_lawnstrings, prepare_lawnstrings_payload
+from pvsz_rsb.compiled_text import (
+    decode_compiled_text,
+    is_compiled_text,
+    is_plain_lawnstrings,
+    prepare_lawnstrings_payload,
+)
+from pvsz_rsb.lawnstrings import merge_lawnstrings
 from pvsz_rsb.rsb import compress_rsb, file_hashes, list_groups, _decode_group, _walk_name_tree, u32
 from pvsz_rsb.rsg_files import ensure_raw_rsb, find_files_by_basename, replace_group_files
 from pvsz_rsb.rton_crypt import decrypt_rton, rton_to_json
@@ -134,8 +140,15 @@ def patch_dynamic(src: Path, dst: Path, version: str, lawnstrings_raw: bytes) ->
     rebuilt = replace_group_files(raw, "Packages", {r"PACKAGES\SERVERCONFIG.RTON": patched_blob})
 
     current_text = _group_file_bytes(rebuilt, "LawnStrings", LAWNSTRINGS_PATH)
-    packed_text = prepare_lawnstrings_payload(lawnstrings_raw, current_text)
+    stock_plain = decode_compiled_text(current_text) if is_compiled_text(current_text) else current_text
+    merged_plain, merge_stats = merge_lawnstrings(stock_plain, lawnstrings_raw)
+    packed_text = prepare_lawnstrings_payload(merged_plain, current_text)
     rebuilt = replace_group_files(rebuilt, "LawnStrings", {LAWNSTRINGS_PATH: packed_text})
+    print(
+        "dynamic.rsb.smf: merged lawnstrings "
+        f"replaced={merge_stats['replaced']} added={merge_stats['added']} "
+        f"dropped_invalid_keys={merge_stats['dropped_invalid_keys']}"
+    )
 
     packed, _groups, _changed = compress_rsb(rebuilt)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -151,6 +164,14 @@ def patch_dynamic(src: Path, dst: Path, version: str, lawnstrings_raw: bytes) ->
     stored = _group_file_bytes(packed, "LawnStrings", LAWNSTRINGS_PATH)
     if stored != packed_text:
         raise RuntimeError("LawnStrings replacement verification failed")
+    stored_plain = decode_compiled_text(stored) if is_compiled_text(stored) else stored
+    bad_keys = [
+        line[1:-1]
+        for line in stored_plain.decode("utf-8-sig").splitlines()
+        if line.startswith("[") and line.endswith("]") and any(ord(ch) > 127 for ch in line)
+    ]
+    if bad_keys:
+        raise RuntimeError(f"LawnStrings still has non-ASCII keys: {bad_keys[:5]}")
     kind = "plain UTF-8" if is_plain_lawnstrings(stored) else "popcap-compiled-text"
     print(f"dynamic.rsb.smf: patched {len(urls)} lawnstrings URLs -> {expected}...")
     print(f"dynamic.rsb.smf: replaced {LAWNSTRINGS_PATH} ({len(stored)} bytes, {kind})")
