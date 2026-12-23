@@ -278,6 +278,40 @@ def file_hashes(data: bytes) -> dict[str, str]:
     return out
 
 
+def update_autopools(data: bytes) -> bytes:
+    """Keep AutoPool sizes in sync with uncompressed RSG group sizes.
+
+    The game allocates each group from ``<Group>_AutoPool``. Growing a group
+    without raising that pool overflows and segfaults on launch.
+    """
+    _require_plain_rsb(data)
+    head = bytearray(data)
+    groups = {group.name: group for group in list_groups(head)}
+    count = u32(head, 0x48)
+    begin = u32(head, 0x4C)
+    each = u32(head, 0x50)
+    if each < 136 or begin + count * each > len(head):
+        raise ValueError("RSB AutoPool table is truncated")
+    for i in range(count):
+        entry = begin + i * each
+        name = bytes(head[entry : entry + 128]).split(b"\x00", 1)[0].decode("latin1")
+        if not name.endswith("_AutoPool"):
+            continue
+        group = groups.get(name[: -len("_AutoPool")])
+        if group is None:
+            continue
+        p0, p1, data_off, _flags = _decode_group(head, group)
+        if p0.zstd or p1.zstd:
+            raise ValueError("AutoPool update needs an uncompressed RSB")
+        if p1.full:
+            put_u32(head, entry + 128, data_off + p0.full)
+            put_u32(head, entry + 132, p1.full)
+        else:
+            put_u32(head, entry + 128, group.length)
+            put_u32(head, entry + 132, 0)
+    return bytes(head)
+
+
 def inspect_rsb(data: bytes) -> dict:
     _require_plain_rsb(data)
     groups = []

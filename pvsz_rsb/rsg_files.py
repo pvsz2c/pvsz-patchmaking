@@ -13,6 +13,7 @@ from .rsb import (
     list_groups,
     put_u32,
     u32,
+    update_autopools,
 )
 from .zstdutil import align_up
 
@@ -146,7 +147,7 @@ def replace_group_files(data: bytes, group_name: str, replacements: dict[str, by
             missing.append(name)
     if missing:
         raise FileNotFoundError(f"{group_name}: missing files {missing}")
-    return out
+    return update_autopools(out)
 
 
 def _find_group(data: bytes, group_name: str):

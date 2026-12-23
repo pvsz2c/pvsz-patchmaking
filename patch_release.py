@@ -19,7 +19,7 @@ from pvsz_rsb.compiled_text import (
     is_plain_lawnstrings,
     prepare_lawnstrings_payload,
 )
-from pvsz_rsb.lawnstrings import merge_lawnstrings
+from pvsz_rsb.lawnstrings import is_stock_key, merge_lawnstrings, parse_lawnstrings
 from pvsz_rsb.rsb import compress_rsb, file_hashes, list_groups, _decode_group, _walk_name_tree, u32
 from pvsz_rsb.rsg_files import ensure_raw_rsb, find_files_by_basename, replace_group_files
 from pvsz_rsb.rton_crypt import decrypt_rton, rton_to_json
@@ -165,13 +165,14 @@ def patch_dynamic(src: Path, dst: Path, version: str, lawnstrings_raw: bytes) ->
     if stored != packed_text:
         raise RuntimeError("LawnStrings replacement verification failed")
     stored_plain = decode_compiled_text(stored) if is_compiled_text(stored) else stored
-    bad_keys = [
-        line[1:-1]
-        for line in stored_plain.decode("utf-8-sig").splitlines()
-        if line.startswith("[") and line.endswith("]") and any(ord(ch) > 127 for ch in line)
-    ]
+    stored_items = parse_lawnstrings(stored_plain)
+    stored_keys = {key for key, _value in stored_items}
+    bad_keys = [key for key, _value in stored_items if not is_stock_key(key)]
     if bad_keys:
         raise RuntimeError(f"LawnStrings still has non-ASCII keys: {bad_keys[:5]}")
+    missing_required = [key for key in ("PEAVINE", "ELECTRICPEASHOOTER_TOOLTIP") if key not in stored_keys]
+    if missing_required:
+        raise RuntimeError(f"LawnStrings lost required keys: {missing_required}")
     kind = "plain UTF-8" if is_plain_lawnstrings(stored) else "popcap-compiled-text"
     print(f"dynamic.rsb.smf: patched {len(urls)} lawnstrings URLs -> {expected}...")
     print(f"dynamic.rsb.smf: replaced {LAWNSTRINGS_PATH} ({len(stored)} bytes, {kind})")
