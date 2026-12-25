@@ -8,9 +8,13 @@ on:
         type: boolean
         default: true
       patch_init:
-        description: Patch init.rsb.smf
+        description: Patch init.rsb.smf (fonts + textures/init)
         type: boolean
         default: true
+      patch_textures:
+        description: Patch other RSBs with translated textures (textures/<rsb>/, e.g. uicommon)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,10 +36,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Install astcenc
+        run: |
+          curl -sSL -o astcenc.zip https://github.com/ARM-software/astc-encoder/releases/download/5.7.1/astcenc-5.7.1-linux-x64.zip
+          unzip -q astcenc.zip -d astcenc
+          exe=$(find astcenc -type f -name 'astcenc-avx2' | head -1)
+          chmod +x "$exe"
+          echo "ASTCENC=$PWD/$exe" >> "$GITHUB_ENV"
+
       - name: Check selected targets
         run: |
-          if [ "${{ inputs.patch_dynamic }}" != "true" ] && [ "${{ inputs.patch_init }}" != "true" ]; then
-            echo "Select at least one file: dynamic.rsb.smf and/or init.rsb.smf"
+          if [ "${{ inputs.patch_dynamic }}" != "true" ] && [ "${{ inputs.patch_init }}" != "true" ] && [ "${{ inputs.patch_textures }}" != "true" ]; then
+            echo "Select at least one: dynamic, init, textures"
             exit 1
           fi
 
@@ -51,6 +63,9 @@ jobs:
           if [ "${{ inputs.patch_init }}" = "true" ]; then
             args+=(--patch-init)
           fi
+          if [ "${{ inputs.patch_textures }}" = "true" ]; then
+            args+=(--patch-textures)
+          fi
           python patch_release.py "${args[@]}"
 
       - name: Upload dynamic.rsb.smf
@@ -58,7 +73,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dynamic.rsb.smf
-          path: out/dynamic.rsb.smf
+          path: |
+            out/dynamic.rsb.smf
+            out/dynamic.rsb.tag.smf
           if-no-files-found: ignore
 
       - name: Upload init.rsb.smf
@@ -66,5 +83,18 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: init.rsb.smf
-          path: out/init.rsb.smf
+          path: |
+            out/init.rsb.smf
+            out/init.rsb.tag.smf
+          if-no-files-found: ignore
+
+      - name: Upload texture RSBs
+        if: ${{ inputs.patch_textures }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: textures-rsb
+          path: |
+            out/*.smf
+            !out/dynamic.*
+            !out/init.*
           if-no-files-found: ignore

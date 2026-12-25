@@ -24,12 +24,61 @@ from pvsz_rsb.rsb import compress_rsb, file_hashes, list_groups, _decode_group, 
 from pvsz_rsb.rsg_files import ensure_raw_rsb, find_files_by_basename, replace_group_files
 from pvsz_rsb.rton_crypt import decrypt_rton, rton_to_json
 from pvsz_rsb.serverconfig import patch_serverconfig_rton, version_without_build
+from pvsz_rsb.textures import apply_textures, load_sprite_folder
 
 SOURCE_REPO = "Archiver2c/pvz2c-rsb"
 LOCALIZATION_REPO = "pvsz2c/pvz2c-localization"
 FONT_NAMES = ("FZSEJW.TTF", "FZY4JW.TTF", "FZKATJW.TTF")
 GPG = os.environ.get("GPG_BIN", "gpg")
 LAWNSTRINGS_PATH = r"PROPERTIES\LAWNSTRINGS.TXT"
+TEXTURES_DIR = ROOT / "textures"
+# RSBs handled by their own steps (init: fonts + its textures in --patch-init)
+SPECIAL_RSB = {"dynamic", "init"}
+
+
+def write_tag(out_file: Path, tag: str | None) -> None:
+    """<name>.rsb.tag.smf next to the patch: MD5 of the stock RSB in the APK (tags/<tag>.json).
+    libSignatureHook ignores a patch whose tag does not match the installed game."""
+    if not tag:
+        return
+    tags_file = ROOT / "tags" / f"{tag}.json"
+    if not tags_file.is_file():
+        print(f"no tags/{tag}.json - tag sidecar skipped")
+        return
+    tags = {k.lower(): v for k, v in json.loads(tags_file.read_text(encoding="utf-8")).items()}
+    name = out_file.name[: -len(".rsb.smf")]
+    if name.lower() in tags:
+        out_file.with_name(name + ".rsb.tag.smf").write_text(tags[name.lower()], encoding="ascii")
+
+
+def texture_targets() -> list[str]:
+    """RSB names that have replacement sprites in textures/<name>/."""
+    if not TEXTURES_DIR.is_dir():
+        return []
+    return sorted(p.name for p in TEXTURES_DIR.iterdir() if p.is_dir() and any(p.glob("*.png")))
+
+
+def _apply_rsb_textures(raw: bytes, name: str) -> bytes:
+    folder = TEXTURES_DIR / name
+    sprites = load_sprite_folder(folder) if folder.is_dir() else {}
+    if not sprites:
+        return raw
+    print(f"{name}: replacing {len(sprites)} sprite(s) from textures/{name}")
+    return apply_textures(raw, sprites)
+
+
+def patch_textures_only(src: Path, dst: Path, name: str) -> None:
+    raw = ensure_raw_rsb(src.read_bytes())
+    before = file_hashes(raw)
+    rebuilt = _apply_rsb_textures(raw, name)
+    packed, _groups, _changed = compress_rsb(rebuilt, level=19)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(packed)
+    after = file_hashes(ensure_raw_rsb(packed))
+    changed = [k for k, v in after.items() if before.get(k) != v]
+    if len(after) != len(before) or not changed or any(not k.split("|", 1)[1].upper().endswith(".PTX") for k in changed):
+        raise RuntimeError(f"{name}: unexpected changes {changed[:5]}")
+    print(f"{name}.rsb.smf: {len(changed)} texture file(s) changed, {len(packed)} bytes")
 
 
 def _github_json(url: str) -> dict:
@@ -192,6 +241,7 @@ def patch_init(src: Path, dst: Path, fonts: dict[str, Path]) -> None:
     rebuilt = raw
     for group, replacements in replacements_by_group.items():
         rebuilt = replace_group_files(rebuilt, group, replacements)
+    rebuilt = _apply_rsb_textures(rebuilt, "init")
     packed, _groups, _changed = compress_rsb(rebuilt)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(packed)
@@ -218,17 +268,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tag", help="override release tag, e.g. 4.3.2_1925")
     parser.add_argument("--patch-dynamic", action="store_true", help="patch dynamic.rsb.smf")
     parser.add_argument("--patch-init", action="store_true", help="patch init.rsb.smf")
+    parser.add_argument("--patch-textures", action="store_true",
+                        help="patch every other RSB that has sprites in textures/<name>/")
+    parser.add_argument("--local", type=Path, action="append", default=[],
+                        help="local source RSB for --patch-textures, e.g. --local uicommon.rsb.smf")
     args = parser.parse_args(argv)
 
     patch_dynamic_file = args.patch_dynamic
     patch_init_file = args.patch_init
-    if not patch_dynamic_file and not patch_init_file:
+    patch_tex = args.patch_textures
+    if not patch_dynamic_file and not patch_init_file and not patch_tex:
         patch_dynamic_file = True
         patch_init_file = True
+    tex_names = [n for n in texture_targets() if n not in SPECIAL_RSB] if patch_tex else []
+    local = {p.name.split(".")[0].lower(): p for p in args.local}
 
     assets: dict[str, str] = {}
     tag = args.tag
-    need_release = (patch_dynamic_file and args.dynamic is None) or (patch_init_file and args.init is None)
+    need_release = (patch_dynamic_file and args.dynamic is None) or (patch_init_file and args.init is None) \
+        or any(n.lower() not in local for n in tex_names)
     if need_release or tag is None:
         release = latest_release()
         tag = tag or release["tag_name"]
@@ -253,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
                 download_asset(url, dynamic_src)
         if dynamic_src is not None:
             patch_dynamic(dynamic_src, args.out / "dynamic.rsb.smf", version, lawnstrings_raw)
+            write_tag(args.out / "dynamic.rsb.smf", tag)
     else:
         print("dynamic.rsb.smf skipped by selection")
 
@@ -269,8 +328,24 @@ def main(argv: list[str] | None = None) -> int:
         if init_src is not None:
             fonts = decrypt_fonts(args.work / "fonts")
             patch_init(init_src, args.out / "init.rsb.smf", fonts)
+            write_tag(args.out / "init.rsb.smf", tag)
     else:
         print("init.rsb.smf skipped by selection")
+
+    for name in tex_names:
+        src = local.get(name.lower())
+        if src is None:
+            asset = f"{name}.rsb.smf"
+            url = assets.get(asset) or next((u for a, u in assets.items() if a.lower() == asset.lower()), None)
+            if not url:
+                raise SystemExit(f"{asset} is not in release {tag}")
+            src = args.work / asset
+            print(f"downloading {asset}")
+            download_asset(url, src)
+        patch_textures_only(src, args.out / f"{name}.rsb.smf", name)
+        write_tag(args.out / f"{name}.rsb.smf", tag)
+        if src.parent == args.work:
+            src.unlink()
     return 0
 
 
