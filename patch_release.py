@@ -32,6 +32,8 @@ FONT_NAMES = ("FZSEJW.TTF", "FZY4JW.TTF", "FZKATJW.TTF")
 GPG = os.environ.get("GPG_BIN", "gpg")
 LAWNSTRINGS_PATH = r"PROPERTIES\LAWNSTRINGS.TXT"
 TEXTURES_DIR = ROOT / "textures"
+# files/<rsb>/<group>/<path inside the group>: whole-file replacements (e.g. the Lua window strings in LuaAct)
+FILES_DIR = ROOT / "files"
 # RSBs handled by their own steps (init: fonts + its textures in --patch-init)
 SPECIAL_RSB = {"dynamic", "init"}
 
@@ -67,16 +69,40 @@ def _apply_rsb_textures(raw: bytes, name: str) -> bytes:
     return apply_textures(raw, sprites)
 
 
+def group_replacements(name: str) -> dict[str, dict[str, bytes]]:
+    """Replacement files of files/<name>/: {group: {PATH: bytes}}."""
+    out: dict[str, dict[str, bytes]] = {}
+    base = FILES_DIR / name
+    for f in sorted(base.rglob("*")) if base.is_dir() else []:
+        if f.is_file():
+            group, *rest = f.relative_to(base).parts
+            out.setdefault(group, {})["\\".join(rest).upper()] = f.read_bytes()
+    return out
+
+
+def apply_group_files(raw: bytes, name: str) -> bytes:
+    for group, files in group_replacements(name).items():
+        print(f"{name}: replacing {group}: {', '.join(files)}")
+        raw = replace_group_files(raw, group, files)
+        for path, data in files.items():
+            if _group_file_bytes(raw, group, path) != data:
+                raise RuntimeError(f"{name}: {path} replacement verification failed")
+    return raw
+
+
 def patch_textures_only(src: Path, dst: Path, name: str) -> None:
     raw = ensure_raw_rsb(src.read_bytes())
     before = file_hashes(raw)
-    rebuilt = _apply_rsb_textures(raw, name)
+    rebuilt = apply_group_files(_apply_rsb_textures(raw, name), name)
     packed, _groups, _changed = compress_rsb(rebuilt, level=19)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(packed)
     after = file_hashes(ensure_raw_rsb(packed))
     changed = [k for k, v in after.items() if before.get(k) != v]
-    if len(after) != len(before) or not changed or any(not k.split("|", 1)[1].upper().endswith(".PTX") for k in changed):
+    allowed = {path for files in group_replacements(name).values() for path in files}
+    foreign = [k for k in changed if not k.upper().endswith(".PTX")
+               and k.split("|", 1)[1].replace("/", "\\").upper() not in allowed]
+    if len(after) != len(before) or not changed or foreign:
         raise RuntimeError(f"{name}: unexpected changes {changed[:5]}")
     print(f"{name}.rsb.smf: {len(changed)} texture file(s) changed, {len(packed)} bytes")
 

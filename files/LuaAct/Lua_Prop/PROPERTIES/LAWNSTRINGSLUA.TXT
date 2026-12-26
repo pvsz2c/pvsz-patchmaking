@@ -1,0 +1,666 @@
+﻿[DAVE_SHOP_TITLE]
+Лавка Пенни
+
+[DAVE_SHOP_ITEM_LEFT]
+Осталось
+
+[DAVE_SHOP_BUY]
+Купить
+
+[DAVE_SHOP_ITEM_UNIT]
+шт.
+
+[EXTRA_MSG_ERROR_DESC_UNKNOWN]
+Ошибка данных игры, попробуйте ещё раз.
+<Error Code: {NUMBER}>
+
+[EXTRA_MSG_ERROR_DESC_20701]
+Нет данных игрока
+
+[EXTRA_MSG_ERROR_DESC_29001]
+Неверный тип события
+
+[EXTRA_MSG_ERROR_DESC_29002]
+Данные магазина Дэйва не загружены
+
+[EXTRA_MSG_ERROR_DESC_29003]
+Этот товар распродан
+
+[EXTRA_MSG_ERROR_DESC_29004]
+Такого товара нет
+
+[EXTRA_MSG_ERROR_DESC_29006]
+Пробный период вам недоступен
+
+[EXTRA_MSG_ERROR_DESC_29007]
+У вас ещё нет месячной карты VIP
+
+[EXTRA_MSG_ERROR_DESC_29008]
+Сегодня бесплатные алмазы уже получены
+
+[EXTRA_MSG_ERROR_DESC_29009]
+Ошибка пополнения
+
+[EXTRA_MSG_ERROR_DESC_29010]
+Бесплатные Тактические огурцы на сегодня закончились
+
+[EXTRA_MSG_ERROR_DESC_40022]
+Событие завершено
+
+[EXTRA_MSG_ERROR_DESC_40033]
+Событие ещё не началось или уже завершено
+
+[EXTRA_MSG_ERROR_DESC_40034]
+Попытки закончились
+
+[MONTHLY_VIP_TITLE]
+VIP-статус
+
+[MONTHLY_VIP_BUY_BTN]
+10 ￥/мес.
+
+[MONTHLY_VIP_INFO_SUM]
+В начале боя на^cc0000^ {NUMBER} ^oldclr^больше солнца
+
+[MONTHLY_VIP_TIP_NONE]
+У вас ещё нет VIP-статуса.
+Купите его и получите все эти привилегии.
+
+[MONTHLY_VIP_TIP_BE]
+У вас есть VIP-статус.
+Выше — все ваши привилегии.
+
+[MONTHLY_VIP_INFO_GOLD]
+Каждый день бесплатно^cc0000^ {NUMBER} ^oldclr^монет
+
+[MONTHLY_CARD_TITLE]
+Месячная карта, 30 ￥
+
+[MONTHLY_CARD_TITLE_AND]
+Месячная карта, 30 ￥
+
+[MONTHLY_CARD_BUY]
+Купить
+
+[MONTHLY_CARD_NOT_BUY]
+Недоступно
+
+[MONTHLY_CARD_DRAW]
+Забрать
+
+[MONTHLY_CARD_DRAW_ALREADY]
+Получено
+
+[MONTHLY_CARD_CONTINUE_PAY]
+Продлить
+
+[MONTHLY_CARD_TRY]
+Попробовать
+
+[MONTHLY_CARD_TIP_NONE]
+У вас ещё нет месячной карты.
+Купите её и получите на 30 дней:
+
+[MONTHLY_CARD_MAKE_UP_TIP_NONE]
+У вас ещё нет карты модника.
+Купите её и получите на 30 дней:
+
+[MONTHLY_CARD_SUPER_TIP_NONE]
+У вас ещё нет карты суперпривилегий.
+Купите её и получите на 30 дней:
+
+[MONTHLY_CARD_CHINA_MOBILE_TIP_NONE]
+У вас ещё нет месячной карты VIP.
+Купите её и получите:
+
+[MONTHLY_CARD_TIP_CAN_TRY]
+Месячная карта: пробный период, дней — {NUMBER}
+
+[MONTHLY_CARD_MAKE_UP_TIP_CAN_TRY]
+Карта модника: пробный период, дней — {NUMBER}
+
+[MONTHLY_CARD_SUPER_TIP_CAN_TRY]
+Карта суперпривилегий: пробный период, дней — {NUMBER}
+
+[MONTHLY_CARD_CHINA_MOBILE_TIP_CAN_TRY]
+Месячная карта VIP: пробный период, дней — {NUMBER}
+
+[MONTHLY_CARD_MAKE_UP_TIP_NORMAL]
+Карта модника действует, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_SUPER_TIP_NORMAL]
+Карта суперпривилегий действует, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_CHINA_MOBILE_TIP_NORMAL]
+Месячная карта VIP действует, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_TIP_NORMAL]
+Месячная карта действует, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_TIP_NORMAL_TEL]
+В этом месяце карта уже куплена, следующая покупка — через месяц
+Месячная карта, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_MAKE_UP_TIP_NORMAL_TEL]
+В этом месяце карта уже куплена, следующая покупка — через месяц
+Карта модника, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_SUPER_TIP_NORMAL_TEL]
+В этом месяце карта уже куплена, следующая покупка — через месяц
+Карта суперпривилегий, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_CHINA_MOBILE_TIP_NORMAL_CM]
+В этом месяце карта уже куплена, следующая покупка — через месяц
+Месячная карта VIP, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_TIP_TRY]
+Пробная месячная карта, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_MAKE_UP_TIP_TRY]
+Пробная карта модника, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_SUPER_TIP_TRY]
+Пробная карта суперпривилегий, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_CHINA_MOBILE_TIP_TRY]
+Пробная месячная карта VIP, осталось дней: {NUMBER}
+
+[MONTHLY_CARD_INFO_GEMS]
+Каждый день бесплатно^cc0000^ {NUMBER} ^oldclr^алмазов
+
+[MONTHLY_CARD_INFO_BOMB]
+Тактический огурец бесплатно^cc0000^ {NUMBER} ^oldclr^раз в день
+
+[MONTHLY_CARD_INFO_SUM]
+Солнца в начале уровня больше на^cc0000^ {NUMBER} ^oldclr^
+
+[MONTHLY_CARD_INFO_AUTO_SUM]
+Автосбор солнца
+
+[MONTHLY_CARD_INFO_AUTO_EN]
+Автосбор удобрений
+
+[MONTHLY_CARD_INFO_STAGE]
+Угроза Гаргантюа и Злое вторжение: попыток больше на^cc0000^ 1 ^oldclr^
+
+[MONTHLY_CARD_BUY_TITLE]
+Покупка месячной карты
+
+[MONTHLY_CARD_BUY_CANCEL]
+Позже
+
+[ANNIVERSARY_TITLE]
+Подарки за пополнение
+
+[ANNIVERSARY_AND_TITLE]
+Подарки за пополнение
+
+[COUNTDOWN_LABEL]
+До конца:
+
+[COUNTDOWN_FORMAT_D_H]
+{DAYS} д {HOURS} ч
+
+[COUNTDOWN_FORMAT_HH_MM_SS]
+{HH} ч {MM} мин {SS} с
+
+[RECHARGE_LABEL]
+Пополнено:
+
+[REAL_MONEY_FORMAT]
+{NUMBER} ￥
+
+[ANNIVERSARY_DESC]
+^FFFFFF [300 алмазов] в подарок было 30, теперь 60
+[680 алмазов] в подарок было 100, теперь 200
+[1280 алмазов] в подарок было 250, теперь 500
+^FDEE01 [3280 алмазов] в подарок было 828, теперь 1288
+[6480 алмазов] в подарок было 1988, теперь 2588
+
+[QUARE_BRACKET_LEFT]
+[
+
+[QUARE_BRACKET_RIGHT]
+]
+
+[RECHARGE]
+Пополнить
+
+[RECHARGE_TOTAL]
+Всего пополнено
+
+[RECHARGE_CLOSED]
+Событие завершено,
+заберите свои награды!
+
+
+[ANNIVERSARY_PIECE_AMOUNT]
+Получено: {PIECES}
+
+[ANNIVERSARY_REWARD_TIP]
+Можно забрать все три награды сразу: растение соберётся или повысит ранг само.
+
+[ANNIVERSARY_REWARD_TITLE]
+Награда получена
+
+[ANNIVERSARY_REWARD_TIP_PLANT_UNLOCK]
+Вы получили: ^4FC148 {PLANT} !
+
+[ANNIVERSARY_REWARD_TIP_PLANT_AUTO_LEVELUP]
+^4FC148 {PLANT} ^oldclr^— ранг повышен!
+
+[ANNIVERSARY_REWARD_TIP_PLANT_LEVELUP_NEED]
+До следующего ранга нужно фрагментов: ^ff0000^ {PIECES} ^oldclr^
+
+[ANNIVERSARY_REWARD_TIP_PIECE_GET]
+Получено фрагментов: ^ff0000^ {PIECES} ^oldclr^
+
+[WORLD_UNLOCK_PACK_TITLE]
+Игровой набор
+
+[WORLD_UNLOCK_PACK_RETURN_GEM_TIP]
+Если мир уже открыт, при покупке набора вернём ^ff0000 {NUMBER} монет
+
+[WORLD_UNLOCK_PACK_LUXURY_TITLE]
+Роскошный набор мира
+
+[WORLD_UNLOCK_PACK_NORMAL_TITLE]
+Классический набор мира
+
+[WORLD_UNLOCK_PACK_STANDARD_TITLE]
+Игровой набор мира
+
+[WORLD_UNLOCK_PACK_BUY_LABEL]
+{PRICE} — купить
+
+[WORLD_UNLOCK_PACK_BUY_CONFIRM_TITLE]
+Покупка набора
+
+[WORLD_UNLOCK_PACK_BUY_CONFIRM_MSG]
+Потратить^009900 {PRICE}^oldclr алмазов на ^009900 {ITEM_NAME}^oldclr и сразу отправиться в новый мир?
+
+[WORLD_UNLOCK_PACK_UNLOCK_TITLE]
+Мир открыт
+
+[WORLD_UNLOCK_PACK_UNLOCK_WORLD_INFO]
+Открыт мир: ^ff0000 {WORLD_NAME} ^oldclr !
+
+[WORLD_UNLOCK_PACK_UNLOCK_PACK_INFO]
+Вы купили ^ff0000 {ITEM_NAME} ^oldclr. К вам присоединились сильные растения:
+
+[WORLD_UNLOCK_PACK_UNLOCK_PIECE_TIP]
+(растения, которые у вас уже есть, превратятся в ^ff0000 10 ^oldclr фрагментов)
+
+[WORLD_UNLOCK_PACK_UNLOCK_OK]
+Хорошо
+
+[ENDLESS_EXCHANGE_SHOP_TITLE]
+Магазин бесконечного режима
+
+[ENDLESS_RECOMMENDED_SHOP_TITLE]
+Советуем для бесконечного режима
+
+[ENDLESS_SHOP_NUTRIENT_TIP]
+Питательный раствор повышает растение своего качества с 4 до 5 ранга
+
+[ENDLESS_BOOST_SUN]
+Больше солнца
+
+[ENDLESS_BOOST_ENERGY]
+Удобрение
+
+[ENDLESS_BOOST_PLANT_ALL]
+Все растения
+
+[ENDLESS_BOOST_PLANT_LEV_1]
+Белые растения
+
+[ENDLESS_BOOST_PLANT_LEV_2]
+Зелёные растения
+
+[ENDLESS_BOOST_PLANT_LEV_3]
+Синие растения
+
+[ENDLESS_BOOST_PLANT_LEV_4]
+Фиолетовые растения
+
+[ENDLESS_BOOST_PLANT_LEV_5]
+Оранжевые растения
+
+[ENDLESS_BOOST_BUY_DESC]
+Потратить^00e46e {NUMBER} алмазов ^oldclr на {ITEM}?
+
+[ENDLESS_BOOST_LIMIT]
+{ITEM}: будет превышен предел. Всё равно выбрать?
+
+[SPRING_SHOP_TITLE]
+Новогодний торговец
+
+[SPRING_SHOP_BUY_LIMIT]
+Лимит на событие: {NUMBER} шт.
+
+[SPRING_SHOP_MEDAL_NOT_ENOUGH]
+Не хватает монет PopCap
+
+[BOSSCHALLENGE_TAB_BOSS]
+Экстремальная гонка
+
+[BOSSCHALLENGE_TAB_DRAW]
+Колесо удачи
+
+[BOSSCHALLENGE_TAB_DESC]
+Правила
+
+[BOSSCHALLENGE_TAB_RANK]
+Рейтинг
+
+[BOSSCHALLENGE_BOSS_TITLE]
+^FFB400 Быстрее победите Зомбосса, получите кристаллы и разыграйте^27A800 редкое растение
+
+[BOSSCHALLENGE_BOSS_TYPE1_PLANT]
+Урон: синие растения +50%, остальные -50%
+
+[BOSSCHALLENGE_BOSS_TYPE2_PLANT]
+Урон: красные растения +50%, остальные -50%
+
+[BOSSCHALLENGE_BOSS_TYPE3_PLANT]
+Урон: «Сто тысяч вольт» +50%, остальные -50%
+
+[BOSSCHALLENGE_BOSS_TYPE4_PLANT]
+Урон: фиолетовые растения +50%, остальные -50%
+
+[BOSSCHALLENGE_BOSS_TYPE5_PLANT]
+Урон: «Кровь дракона» +50%, остальные -50%
+
+[BOSSCHALLENGE_BOSS_TYPE6_PLANT]
+Урон: растения кунг-фу +50%, остальные -50%
+
+[BOSSCHALLENGE_BUYCHALLENGE_TIPS1]
+Потратить^00e46e {COST} алмазов ^oldclr на ещё одну попытку?
+(Осталось покупок: {NUMBER})
+
+[BOSSCHALLENGE_BUYCHALLENGE_TIPS2]
+Покупки на сегодня закончились, приходите завтра!
+
+[BOSSCHALLENGE_RANK_TITLE_DAY]
+За сегодня
+
+[BOSSCHALLENGE_RANK_TITLE_MONTH]
+За сезон
+
+[BOSSCHALLENGE_RANK_USER]
+Мой результат
+
+[BOSSCHALLENGE_RANK_USER_DESC]
+Место: {N}
+
+[MINIGAME_RANK_NOORDER]
+Пока без места
+
+[BOSSCHALLENGE_RANK_DAY_DESC]
+Лучшее за день: {N}
+
+[BOSSCHALLENGE_RANK_MONTH_DESC]
+Лучшее за сезон: {N}
+
+[BOSSCHALLENGE_END_TIPS]
+^000000 До конца события дней:^FF3000 {NUMBER}^000000
+
+[BOSSCHALLENGE_END_HOUR_TIPS]
+^000000 До конца события часов:^FF3000 {NUMBER}^000000
+
+[DINOSAURDANGER_TITLE]
+Куриная угроза
+
+[DINOSAURDANGER_TITLE1]
+Тема дня:
+
+[DINOSAURDANGER_DAY_TIMES]
+Попыток на сегодня:^ff0000^ {NUMBER} ^oldclr^
+
+[DINOSAURDANGER_INFO1]
+Правила
+
+[DINOSAURDANGER_TITLE_DINOSAURDANGER1]
+Куриный переполох
+
+[DINOSAURDANGER_INFO_DINOSAURDANGER1]
+Отвлеките кур Бататом и разгромите их Кокосовой пушкой.
+
+[DINOSAURDANGER_TITLE_DINOSAURDANGER2]
+Курица-великан
+
+[DINOSAURDANGER_INFO_DINOSAURDANGER2]
+Остановите гиганта Капустой-пропеллером и уничтожьте его Кукурузной пушкой.
+
+[DINOSAURDANGER_TITLE_DINOSAURDANGER3]
+Ящер против зомби
+
+[DINOSAURDANGER_INFO_DINOSAURDANGER3]
+Отключайте зомби будущего Электромагнитным персиком и сдерживайте их Мастером Тростником.
+
+[DINOSAURDANGER_TITLE_DINOSAURDANGER4]
+Встреча Нового года
+
+[DINOSAURDANGER_INFO_DINOSAURDANGER4]
+Сдержите зомби кунг-фу Раффлезией и Первобытной раффлезией.
+
+[DINOSAURDANGER_TITLE_DINOSAURDANGER5]
+Жареная курица от полковника
+
+[DINOSAURDANGER_INFO_DINOSAURDANGER5]
+Отбейте атаку зомби-пиратов Зернопультой и Кукурузной пушкой.
+
+[DINOSAURDANGER_END]
+До конца события дней:^ff0000^ {PIECES} ^oldclr^
+
+[DINOSAURDANGER_END_HOURS]
+До конца события часов:^ff0000^ {PIECES} ^oldclr^
+
+[DINOSAURDANGER_RESETCHALLENGE_TIPS]
+Потратить^00e46e {COST} алмазов ^oldclr на 1 попытку?
+
+[DINOSAURDANGER_BTN]
+Начать
+
+[PLANT_TREE_HINTGET2]
+Поливы дают за задания роста
+
+[PLANT_TREE_HINTGET3]
+Выполняйте задания роста и получайте поливы
+
+[PLANT_TREE_HINTGET]
+Каждые 3 полива дерево даёт плод: в нём много фрагментов растений и монет
+
+[PLANT_TREE_TITLE1]
+Посади дерево
+
+[PLANT_TREE_TITLE2]
+Задания роста
+
+[PLANT_TREE_BTN_GET]
+Собрать
+
+[PLANT_TREE_REFRESHFRUIT]
+Обновить плоды
+
+[PLANT_TREE_BUY_WATER]
+Цена: {COST}
+
+[PLANT_TREE_BUY_WATER1]
+Купить {NUM}
+
+[PLANT_TREE_FRUITFULL]
+Нет места для плодов, сначала соберите урожай
+
+[PLANTTREE_COUNTDOWN_FORMAT_D_H]
+До конца события: {DAYS} д {HOURS} ч
+
+[PLANTTREE_COUNTDOWN_FORMAT_HH_MM_SS]
+До конца события: {HH} ч {MM} мин {SS} с
+
+[PLANT_TREE_ACTIVITY_OVER]
+Событие «Посади дерево» завершено
+
+[MONTHLY_CARD_TELECOM_CANCEL_ORDER]
+Это месячная подписка: действует сразу и продлевается каждый месяц.
+Чтобы отписаться, отправьте SMS qdb0010 на номер 1180719 и следуйте подсказкам. Отписка действует сразу, со следующего месяца списаний не будет.
+Поддержка в QQ: 4008932088
+
+[MONTHLY_CARD_CHINA_MOBILE_CANCEL_ORDER]
+Подписка продлевается каждый месяц, отписаться можно по номеру 10086.
+
+[MINIGAME_SHOP_TITLE]
+Мини-магазин
+
+[MINIGAME_UI_TITLE_DESC1]
+Сегодня: Египетские пары
+
+[MINIGAME_UI_TITLE_DESC2]
+Сегодня: Пушки против пиратов
+
+[MINIGAME_UI_TITLE_DESC3]
+Сегодня: Небесная бомбёжка
+
+[MINIGAME_UI_TITLE_DESC4]
+Сегодня: Обмен в будущем
+
+[MINIGAME_UI_TITLE_DESC5]
+Сегодня: Тёмный домик поросят
+
+[MINIGAME_UI_TITLE_DESC6]
+Сегодня: Змейка на волнах
+
+[MINIGAME_UI_TITLE_DESC7]
+Сегодня: Угадай банку
+
+[MONTHLY_CARD_TAB_1]
+Супер, 50 ￥
+
+[MONTHLY_CARD_TAB_2]
+Месяц, 30 ￥
+
+[MONTHLY_CARD_TAB_3]
+Модник, 6 ￥
+
+[MONTHLY_CARD_TAB_4]
+VIP на месяц
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_1]
+VIP-эффект на аватаре
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_2]
+VIP-эффект на аватаре в рейтинге бесконечного режима
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_3]
+VIP-эффект на аватаре в рейтинге Арены
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_4]
+VIP-эффект на аватаре в рейтинге Погони Пенни
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_5]
+Свой цвет
+
+[MONTHLY_CARD_PORTRAIT_EFFECT_6]
+Ещё одна смена имени
+
+[MONTHLY_CARD_SUPER_1]
+Всё, что даёт месячная карта
+
+[MONTHLY_CARD_SUPER_2]
+Всё, что даёт карта модника
+
+[MONTHLY_CARD_SUPER_3]
+Двойная награда за отметки
+
+[MONTHLY_CARD_SUPER_4]
+Автосбор золотых и серебряных монет (кроме Сада дзен)
+
+[MONTHLY_CARD_SUPER_5]
+40 купонов костюма каждый день
+
+[MONTHLY_CARD_SUPER_6]
+1 билет боевого пропуска каждый день
+
+[MONTHLY_CARD_SUPER_7]
+Топливо Пенни каждый день
+
+[MONTHLY_CARD_30_1]
+Каждый день бесплатно^cc0000^ 30 ^oldclr^алмазов
+
+[MONTHLY_CARD_30_2]
+Тактический огурец бесплатно^cc0000^ 2 ^oldclr^раза в день
+
+[MONTHLY_CARD_30_3]
+Солнца в начале уровня больше на^cc0000^ 50 ^oldclr^
+
+[MONTHLY_CARD_30_4]
+Автосбор солнца
+
+[MONTHLY_CARD_30_5]
+Автосбор удобрений
+
+[MONTHLY_CARD_30_6]
+Каждый день бесплатно^cc0000^ 1000 ^oldclr^таинственных кристаллов
+
+[MONTHLY_CARD_30_7]
+Угроза Гаргантюа и Злое вторжение: попыток больше на^cc0000^ 1 ^oldclr^
+
+[MONTHLY_CARD_TIP_SUPER_GOT_CLASSIC]
+У вас есть карта суперпривилегий — в неё входит всё из месячной карты
+
+[MONTHLY_CARD_TIP_SUPER_GOT_MAKEUP]
+У вас есть карта суперпривилегий — в неё входит всё из карты модника
+
+[MONTHLY_CARD_TIP_CLASS_GOT_MAKEUP]
+У вас есть месячная карта — в неё входит всё из карты модника
+
+[MONTHLY_CARD_EVENT_TRY]
+Включить
+
+[MONTHLY_CARD_SUPER_TIP_EVENT_SUPER_CAN_TRY]
+Вам досталась пробная карта суперпривилегий, дней: {NUMBER}. Включите её!
+
+[MONTHLY_CARD_ENENT_TRY_MAKEUP_TIPS]
+Пробная карта суперпривилегий включена, карта модника продлена на 3 дня
+(осталось дней: {NUMBER})
+
+[MONTHLY_CARD_ENENT_TRY_CLASSIC_TIPS]
+Пробная карта суперпривилегий включена, месячная карта продлена на 3 дня
+(осталось дней: {NUMBER})
+
+[MONTHLY_CARD_REMIND_TITLE]
+Месячная карта
+
+[MONTHLY_CARD_FIRST_REMIND_DESC]
+Пробная карта закончится завтра. Купите карту суперпривилегий, чтобы сохранить привилегии!
+
+[MONTHLY_CARD_FIRST_REMIND_GO]
+Купить
+
+[MONTHLY_CARD_FIRST_REMIND_LEAVE]
+Подумаю
+
+[MONTHLY_CARD_SECOND_REMIND_DESC]
+Пробная карта суперпривилегий закончилась. Можно купить одну из трёх карт — от 6 ￥.
+
+[MONTHLY_CARD_SECOND_REMIND_GO]
+Посмотреть
+
+[MONTHLY_CARD_SECOND_REMIND_LEAVE]
+Потом
+
+[DAVE_SHOP_BUY_CONFIRM_TITLE]
+Подтверждение
+
+[BUTTON_OK]
+ОК
+
+[BUTTON_CANCEL]
+Отмена
+
+[DAVE_SHOP_BUY_CONFIRM_COIN]
+Купить за {NUMS} монет?
+
+[DAVE_SHOP_BUY_CONFIRM_GEM]
+Купить за {NUMS} алмазов?
