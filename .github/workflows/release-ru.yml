@@ -34,7 +34,7 @@ jobs:
         run: |
           gh run download "$RUN_ID" -D dl
           mkdir -p pack/patches
-          find dl -name '*.smf' -exec mv {} pack/patches/ \;
+          find dl -type f -name '*.smf' -exec mv {} pack/patches/ \;
       - name: Check files
         run: |
           python3 - <<'PY'
