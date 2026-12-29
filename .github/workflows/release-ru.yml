@@ -9,7 +9,7 @@ on:
         required: true
       version:
         description: Game version and build
-        default: 4.3.2_1925
+        default: 4.3.42_1935
       number:
         description: Release number for this game version
         default: "1"
@@ -53,9 +53,10 @@ jobs:
           PY
       - name: Pack and publish
         run: |
-          cp release/README-RU.txt "pack/КАК УСТАНОВИТЬ.txt"
+          sed "s/@VERSION@/${VERSION%_*} (${VERSION#*_})/" release/README-RU.txt > notes.txt
+          cp notes.txt "pack/КАК УСТАНОВИТЬ.txt"
           zip_name="pvz2c-ru-$VERSION-$NUMBER.zip"
           (cd pack && zip -r -0 "../$zip_name" .)
           sha256sum "$zip_name"
           gh release create "ru-$VERSION-$NUMBER" "$zip_name" --target "$GITHUB_SHA" \
-            --title "Русификация PvZ 2 (Китай) $VERSION, выпуск $NUMBER" --notes-file release/README-RU.txt
+            --title "Русификация PvZ 2 (Китай) $VERSION, выпуск $NUMBER" --notes-file notes.txt

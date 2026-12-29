@@ -1,4 +1,4 @@
-Русификация китайской Plants vs. Zombies 2, Android, версия 4.3.2 (1925)
+Русификация китайской Plants vs. Zombies 2, Android, версия @VERSION@
 
 Нужна сборка игры com.popcap.pvz2cthdlx.recrafted. Обычная игра из китайского магазина эти файлы не примет.
 
