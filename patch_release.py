@@ -213,6 +213,8 @@ def patch_dynamic(src: Path, dst: Path, version: str, lawnstrings_raw: bytes) ->
     blob = _group_file_bytes(raw, "Packages", r"PACKAGES\SERVERCONFIG.RTON")
     patched_blob = patch_serverconfig_rton(blob, version)
     rebuilt = replace_group_files(raw, "Packages", {r"PACKAGES\SERVERCONFIG.RTON": patched_blob})
+    if "dynamic" in texture_targets():  # redrawn discount badges (textures/dynamic)
+        rebuilt = _apply_rsb_textures(rebuilt, "dynamic")
 
     current_text = _group_file_bytes(rebuilt, "LawnStrings", LAWNSTRINGS_PATH)
     stock_plain = decode_compiled_text(current_text) if is_compiled_text(current_text) else current_text
